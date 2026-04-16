@@ -1,0 +1,36 @@
+name: interchaintest
+
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+    branches: [main, "release/**"]
+
+concurrency:
+  group: ictest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ictest:
+    name: e2e
+    runs-on: ubuntu-24.04-large
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: true
+          cache-dependency-path: |
+            go.sum
+            interchaintest/go.sum
+
+      - name: build simd test-chain image
+        run: |
+          docker build \
+            -f interchaintest/testsim/simd/Dockerfile \
+            -t chalabi2/poa-simd:local .
+
+      - name: run interchaintest suite
+        run: make test-ictest

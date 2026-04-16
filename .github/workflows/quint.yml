@@ -1,0 +1,63 @@
+name: quint
+
+on:
+  push:
+    branches: [main, "release/**"]
+    paths:
+      - "spec/**"
+      - ".github/workflows/quint.yml"
+  pull_request:
+    paths:
+      - "spec/**"
+      - ".github/workflows/quint.yml"
+
+jobs:
+  typecheck:
+    name: spec typecheck
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: install quint
+        run: npm i -g @informalsystems/quint@latest
+      - name: typecheck
+        run: make spec-typecheck
+
+  randomized-run:
+    name: randomized simulation
+    runs-on: ubuntu-24.04
+    needs: typecheck
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: install quint
+        run: npm i -g @informalsystems/quint@latest
+      - name: randomized simulation (all invariants)
+        run: make spec-run
+        env:
+          # Keep CI runtime manageable; local runs can bump `--max-samples`.
+          QUINT_MAX_SAMPLES: "10000"
+
+  bounded-verify:
+    name: bounded model check
+    runs-on: ubuntu-24.04
+    needs: typecheck
+    # Apalache is slow; only gate main pushes and release branches on it.
+    if: github.event_name == 'push'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: install quint
+        run: npm i -g @informalsystems/quint@latest
+      - name: pull apalache image
+        run: docker pull ghcr.io/informalsystems/apalache:latest
+      - name: bounded verify (depth 8)
+        run: make spec-verify
+        env:
+          QUINT_MAX_STEPS: "8"

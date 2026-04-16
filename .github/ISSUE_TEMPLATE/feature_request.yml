@@ -1,0 +1,26 @@
+name: Feature request
+description: Propose a change or addition to the POA module.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to accomplish? What is POA missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Sketch of the change. Include API/storage/proto impact if known.
+    validations:
+      required: true
+  - type: textarea
+    id: compat
+    attributes:
+      label: Backwards compatibility
+      description: Does this change require a state migration? Does it break existing
+        chains running the module? Which SDK line would it land on first?
+    validations:
+      required: true

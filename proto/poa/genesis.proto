@@ -1,0 +1,12 @@
+syntax = "proto3";
+package poa;
+
+import "gogoproto/gogo.proto";
+import "poa/params.proto";
+
+option go_package = "github.com/chalabi2/poa/types";
+
+// GenesisState defines the poa module's genesis state.
+message GenesisState {
+  Params params = 1 [(gogoproto.nullable) = false];
+}

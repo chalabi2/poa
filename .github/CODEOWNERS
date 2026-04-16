@@ -1,0 +1,24 @@
+# Code owners. Auto-requests reviews on PRs.
+#
+# Solo maintainer for now; will expand as new maintainers come on board
+# per MAINTAINERS.md.
+
+*                              @chalabi2
+
+# Security-adjacent code: make sure reviews are extra visible.
+/ante/                         @chalabi2
+/keeper/msg_server.go          @chalabi2
+/types/codec.go                @chalabi2
+
+# Proto and wire surface: any change here affects external integrators.
+/proto/                        @chalabi2
+/types/*.pb.go                 @chalabi2
+/types/legacy/                 @chalabi2
+
+# Spec and tests: changes usually go together with the code change.
+/spec/                         @chalabi2
+/interchaintest/               @chalabi2
+
+# Release machinery.
+/.github/workflows/release.yml @chalabi2
+/CHANGELOG.md                  @chalabi2

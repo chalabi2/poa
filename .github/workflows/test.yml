@@ -1,0 +1,44 @@
+name: test
+
+on:
+  push:
+    branches: [main, "release/**"]
+  pull_request:
+    branches: [main, "release/**"]
+
+jobs:
+  unit:
+    name: unit + coverage
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: true
+      - name: run tests
+        run: make test
+      - name: coverage
+        run: make test-cover
+      - name: upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.out
+      - name: coverage threshold
+        run: |
+          pct=$(go tool cover -func=coverage.out | awk '/total:/ {print $3}' | tr -d '%')
+          echo "total coverage: ${pct}%"
+          # Fail if coverage regresses below 80%.
+          awk -v p="$pct" 'BEGIN { exit (p+0 < 80.0) }'
+
+  race:
+    name: race detector
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.23"
+          cache: true
+      - run: go test -race -timeout 20m ./...

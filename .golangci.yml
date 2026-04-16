@@ -1,0 +1,52 @@
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  disable-all: true
+  enable:
+    - bodyclose
+    - errcheck
+    - goconst
+    - gofmt
+    - goimports
+    - gosec
+    - gosimple
+    - govet
+    - ineffassign
+    - misspell
+    - nakedret
+    - prealloc
+    - revive
+    - staticcheck
+    - typecheck
+    - unconvert
+    - unparam
+    - unused
+    - whitespace
+
+linters-settings:
+  goimports:
+    local-prefixes: github.com/chalabi2/poa
+  gosec:
+    excludes:
+      - G404  # math/rand is acceptable in simulation code
+  revive:
+    rules:
+      - name: exported
+        arguments:
+          - "disableStutteringCheck"
+
+issues:
+  max-same-issues: 0
+  exclude-rules:
+    - path: ".*\\.pb\\.go$"
+      linters:
+        - all
+    - path: ".*_test\\.go$"
+      linters:
+        - gosec
+        - unparam
+    - path: simulation/
+      linters:
+        - gosec

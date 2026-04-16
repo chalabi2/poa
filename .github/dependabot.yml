@@ -1,0 +1,35 @@
+version: 2
+
+# Dependabot config. We run weekly updates on both go modules and the
+# workflows. Keep the PR budget small so the maintainer isn't buried.
+
+updates:
+  - package-ecosystem: gomod
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    labels:
+      - dependencies
+      - gomod
+
+  - package-ecosystem: gomod
+    directory: "/interchaintest"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    labels:
+      - dependencies
+      - gomod
+      - interchaintest
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    labels:
+      - dependencies
+      - ci

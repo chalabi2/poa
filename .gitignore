@@ -1,0 +1,36 @@
+# Binaries
+*.test
+*.out
+*.prof
+/bin/
+/build/
+/dist/
+
+# Go
+vendor/
+coverage.txt
+cover.out
+
+# Proto
+/tmp-proto/
+/tmp-swagger-gen/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Interchaintest
+interchaintest/.testcache
+interchaintest/testsim/simd/build/
+
+# Quint
+spec/.quint/
+
+# Local env
+.env
+.env.local

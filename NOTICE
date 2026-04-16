@@ -1,0 +1,16 @@
+poa
+Copyright 2026 chalabi2 <chalabi@jchalabi.xyz>
+
+This product includes software developed by:
+
+- Liftedinit / Strangelove Ventures (original Proof-of-Authority module in
+  github.com/liftedinit/manifest-ledger, Apache-2.0 licensed).
+- Peersyst / XRPL EVM Labs (fork of the module in github.com/xrplevm/node,
+  Apache-2.0 licensed).
+
+Portions of this repository were extracted from the two projects above and
+modernized to run as a standalone, backwards-compatible Cosmos SDK module.
+
+The extraction, modernization, Quint specification, interchaintest suite, and
+packaging are the work of the chalabi2 maintainer and are also released under
+the Apache License, Version 2.0.

@@ -1,0 +1,42 @@
+name: Bug report
+description: Something in x/poa is behaving unexpectedly.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Before you file, please check:
+        - Is the same behaviour present in the upstream manifest-ledger poa module?
+        - Does it reproduce on `main`? On the last tagged release?
+  - type: input
+    id: version
+    attributes:
+      label: Module version / tag
+      placeholder: v0.54.0, or the commit SHA you're on
+    validations:
+      required: true
+  - type: input
+    id: sdk
+    attributes:
+      label: Cosmos SDK version
+      placeholder: v0.53.6
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Repro steps
+      description: Minimal shell / Go snippet that surfaces the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. actual
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs / stack traces
+      render: shell
