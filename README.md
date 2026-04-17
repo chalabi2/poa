@@ -1,11 +1,15 @@
 # poa — a standalone Cosmos SDK Proof-of-Authority module
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](./LICENSE)
+[![CI](https://github.com/chalabi2/poa/actions/workflows/test.yml/badge.svg)](https://github.com/chalabi2/poa/actions/workflows/test.yml)
+[![codecov](https://codecov.io/gh/chalabi2/poa/branch/main/graph/badge.svg)](https://codecov.io/gh/chalabi2/poa)
 [![Go Reference](https://pkg.go.dev/badge/github.com/chalabi2/poa.svg)](https://pkg.go.dev/github.com/chalabi2/poa)
 ![SDK v0.53](https://img.shields.io/badge/cosmos--sdk-v0.53.x-green)
 ![SDK v0.54](https://img.shields.io/badge/cosmos--sdk-v0.54.x-green)
 
-`poa` is a drop-in Cosmos SDK module that lets a single authority address (typically the gov module account) add and remove validators, while blocking any user-initiated staking traffic at the ante layer. It is a standalone extraction of the Proof-of-Authority module originally authored for [`liftedinit/manifest-ledger`](https://github.com/liftedinit/manifest-ledger) and later forked into [`xrplevm/node`](https://github.com/xrplevm/node), modernized for the latest Cosmos SDK and packaged so that it can be imported into any chain without bringing the rest of those repositories along.
+`poa` is a drop-in Cosmos SDK module that lets a single authority address (typically the gov module account) add and remove validators, while blocking any user-initiated staking traffic at the ante layer.
+
+This repository is a **direct fork of the x/poa module in [`xrplevm/node`](https://github.com/xrplevm/node)** — the fork that was audited by Informal Systems in February 2025. The XRPL EVM tree is itself a fork of the original [`strangelove-ventures/poa`](https://github.com/strangelove-ventures/poa) module; Strangelove now recommend downstream consumers pick up the XRPL EVM fork, which is what this repo republishes as a standalone Go module. See [`NOTICE`](./NOTICE) for the full attribution chain.
 
 ## When to use this module
 
@@ -117,5 +121,8 @@ Report vulnerabilities privately to **chalabi@jchalabi.xyz**. See [`SECURITY.md`
 
 ## Credits
 
-- Original module: [liftedinit/manifest-ledger](https://github.com/liftedinit/manifest-ledger)
-- Fork: [xrplevm/node](https://github.com/xrplevm/node)
+- **Direct upstream** (this fork's source): [xrplevm/node](https://github.com/xrplevm/node) — audited by Informal Systems, Feb 2025.
+- **Original module**: [strangelove-ventures/poa](https://github.com/strangelove-ventures/poa) — proto package `strangelove.poa.v1`, KV layout, ante pattern.
+- **Sibling consumer** (not an ancestor of this fork): [liftedinit/manifest-ledger](https://github.com/liftedinit/manifest-ledger) imports the Strangelove module as a Go dependency.
+
+See [`NOTICE`](./NOTICE) for the full attribution text.

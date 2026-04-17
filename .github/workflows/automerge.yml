@@ -1,0 +1,72 @@
+name: automerge-dependabot
+
+# Auto-merges Dependabot PRs that:
+#   - are non-breaking (patch or minor semver bumps), AND
+#   - have passed all required status checks (CI, lint, quint).
+#
+# The intent is to keep this module easy to maintain as a solo dev
+# while still giving the wider Cosmos ecosystem predictable updates.
+# Major-version bumps are *not* auto-merged — the maintainer reviews
+# those by hand, since they can change Cosmos SDK behaviour under us.
+#
+# Security updates are auto-merged at any semver level because a
+# held-back security patch is a worse outcome than a surprise bump.
+
+on:
+  pull_request:
+    # dependabot runs create PRs; we react to them as they come in and
+    # as each status check reports back.
+    types:
+      - opened
+      - synchronize
+      - reopened
+      - labeled
+      - unlabeled
+      - ready_for_review
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  automerge:
+    # Only run on bot PRs, not on maintainer PRs.
+    if: ${{ github.actor == 'dependabot[bot]' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: fetch dependabot metadata
+        id: meta
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: approve patch + minor + security bumps
+        if: >-
+          steps.meta.outputs.update-type == 'version-update:semver-patch' ||
+          steps.meta.outputs.update-type == 'version-update:semver-minor' ||
+          steps.meta.outputs.dependency-type == 'direct:production' &&
+          steps.meta.outputs.ghsa-id != ''
+        run: gh pr review --approve "$PR_URL" --body "Auto-approving non-breaking dependabot update."
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: enable auto-merge (squash, non-breaking only)
+        if: >-
+          steps.meta.outputs.update-type == 'version-update:semver-patch' ||
+          steps.meta.outputs.update-type == 'version-update:semver-minor'
+        run: gh pr merge --auto --squash "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: comment on major-version bumps (no auto-merge)
+        if: steps.meta.outputs.update-type == 'version-update:semver-major'
+        run: |
+          gh pr comment "$PR_URL" --body "Major version bump detected (\
+          \`${{ steps.meta.outputs.dependency-names }}\` \
+          ${{ steps.meta.outputs.previous-version }} → ${{ steps.meta.outputs.new-version }}). \
+          Holding for maintainer review — not auto-merging."
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,19 +1,58 @@
 version: 2
 
-# Dependabot config. We run weekly updates on both go modules and the
-# workflows. Keep the PR budget small so the maintainer isn't buried.
+# Weekly updates. Patch/minor bumps auto-merge (see
+# .github/workflows/automerge.yml); major bumps wait for the
+# maintainer. Grouped to keep the PR load low for a solo maintainer —
+# Cosmos SDK-adjacent deps move together, so we batch them.
 
 updates:
+  # ---- root module ------------------------------------------------
   - package-ecosystem: gomod
     directory: "/"
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 5
     labels:
       - dependencies
       - gomod
+    commit-message:
+      prefix: "deps"
+      include: scope
+    groups:
+      cosmos:
+        patterns:
+          - "cosmossdk.io/*"
+          - "github.com/cosmos/*"
+          - "github.com/cometbft/*"
+          - "github.com/informalsystems/*"
+        update-types:
+          - minor
+          - patch
+      grpc-and-proto:
+        patterns:
+          - "google.golang.org/grpc*"
+          - "google.golang.org/protobuf*"
+          - "github.com/grpc-ecosystem/*"
+          - "github.com/gogo/protobuf"
+        update-types:
+          - minor
+          - patch
+      testing:
+        patterns:
+          - "github.com/stretchr/testify"
+          - "github.com/golang/mock"
+          - "go.uber.org/*"
+        update-types:
+          - minor
+          - patch
+      minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
 
+  # ---- interchaintest sub-module ---------------------------------
   - package-ecosystem: gomod
     directory: "/interchaintest"
     schedule:
@@ -24,7 +63,25 @@ updates:
       - dependencies
       - gomod
       - interchaintest
+    commit-message:
+      prefix: "deps(interchaintest)"
+      include: scope
+    groups:
+      interchaintest:
+        patterns:
+          - "github.com/strangelove-ventures/*"
+          - "github.com/cosmos/*"
+          - "github.com/cometbft/*"
+        update-types:
+          - minor
+          - patch
+      minor-and-patch:
+        applies-to: version-updates
+        update-types:
+          - minor
+          - patch
 
+  # ---- GitHub Actions ---------------------------------------------
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
@@ -33,3 +90,13 @@ updates:
     labels:
       - dependencies
       - ci
+    commit-message:
+      prefix: "ci"
+      include: scope
+    groups:
+      actions:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch

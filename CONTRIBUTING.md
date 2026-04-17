@@ -42,11 +42,28 @@ make test
 
 ## Adding tests
 
-Every behavioral change requires either a unit test, an integration test, or both. Every new invariant should be mirrored in the Quint spec — both directions matter. See [`docs/TEST_PLAN.md`](./docs/TEST_PLAN.md).
+Every behavioral change requires either a unit test, an integration test, or both. Every new invariant should be mirrored in the Quint spec — both directions matter. See [`docs/plans/TEST_PLAN.md`](./docs/plans/TEST_PLAN.md).
+
+## Dependency updates
+
+Dependabot runs weekly for the root Go module, the `interchaintest/`
+sub-module, and GitHub Actions. Related bumps are grouped (see
+[`.github/dependabot.yml`](./.github/dependabot.yml)) so the PR load
+stays small.
+
+The [`automerge-dependabot`](./.github/workflows/automerge.yml) workflow
+will auto-merge any Dependabot PR that is a **patch** or **minor**
+semver bump once CI is green. **Major-version bumps always wait for
+maintainer review** — they can shift Cosmos SDK behaviour in subtle
+ways and need a human read.
+
+If you open a non-Dependabot PR that touches `go.mod`, call out in the
+description why the bump is safe and whether it's a patch / minor /
+major step.
 
 ## Releases
 
-Maintainers cut releases following [`docs/RELEASE_PLAN.md`](./docs/RELEASE_PLAN.md). Contributors do not tag directly.
+Maintainers cut releases following [`docs/plans/RELEASE_PLAN.md`](./docs/plans/RELEASE_PLAN.md). Contributors do not tag directly.
 
 ## Getting help
 

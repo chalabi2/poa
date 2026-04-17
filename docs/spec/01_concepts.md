@@ -55,21 +55,31 @@ valuable because:
    signers. The native module permits delegations but ignores their
    vote-weight contribution. For strict appchains the ante-blocked
    behaviour is often preferred.
-3. **Drop-in migration.** Chains that already run the in-tree
-   `github.com/liftedinit/manifest-ledger/x/poa` or
-   `github.com/xrplevm/node/v10/x/poa` can adopt this module without
-   a state migration: the KV prefix, module account name, proto
-   package, and amino names all match.
+3. **Drop-in migration.** Chains that already run
+   `github.com/xrplevm/node/v10/x/poa` (or any downstream of the
+   Strangelove / XRPL EVM line) can adopt this module without a state
+   migration: the KV prefix, module account name, proto package, and
+   amino names all match.
 
 ## Code lineage
 
-This module is an extraction of the in-tree POA module originally from
-[Liftedinit / Strangelove Ventures' manifest-ledger][manifest], later
-customised and re-pinned inside
-[Peersyst / XRPL EVM's `node` fork][xrplevm]. This repository takes
-that second incarnation as its starting point and turns it into a
-standalone, versioned Go module. See [NOTICE](../../NOTICE) for
-attribution.
+This module is a **direct fork of [Peersyst / XRPL EVM's `x/poa`][xrplevm]** —
+the tree that was audited by Informal Systems in February 2025. The XRPL
+EVM fork is itself derived from the original
+[`strangelove-ventures/poa`][strangelove] module (note the `strangelove.poa.v1`
+proto package that still appears in this repo's `proto/` tree).
 
-[manifest]: https://github.com/liftedinit/manifest-ledger
+Strangelove Ventures now recommend consumers pick up the XRPL EVM fork
+rather than Strangelove's own tree, and that is what this repo
+republishes as a standalone Go module.
+
+[Liftedinit / Manifest Ledger][manifest] is a **sibling consumer**, not
+an ancestor of this fork: Manifest imports Strangelove's module as a
+Go dependency in its own `go.mod` rather than vendoring a divergent
+copy.
+
+See [NOTICE](../../NOTICE) for the full attribution text.
+
+[strangelove]: https://github.com/strangelove-ventures/poa
 [xrplevm]: https://github.com/xrplevm/node
+[manifest]: https://github.com/liftedinit/manifest-ledger

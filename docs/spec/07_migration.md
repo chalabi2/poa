@@ -5,9 +5,10 @@ This document covers two cases:
 1. **New chain.** You want to embed `github.com/chalabi2/poa` from day
    one.
 2. **Existing chain.** You are already running
-   `github.com/liftedinit/manifest-ledger/x/poa` or
-   `github.com/xrplevm/node/v10/x/poa` and want to swap the import
-   path for the extracted module.
+   `github.com/xrplevm/node/v10/x/poa` (the direct upstream of this
+   fork), `github.com/strangelove-ventures/poa` (the shared root), or
+   a consumer thereof such as `github.com/liftedinit/manifest-ledger`,
+   and want to swap the import path for this extracted module.
 
 ## Picking a release
 
@@ -78,8 +79,12 @@ app.ModuleManager = module.NewManager(
 No state migration is required as long as the chain you're migrating
 from is one of:
 
-- `github.com/liftedinit/manifest-ledger/x/poa` (any version)
-- `github.com/xrplevm/node/v10/x/poa` (any version)
+- `github.com/xrplevm/node/v10/x/poa` (any version) — direct upstream,
+  byte-identical on-chain state
+- `github.com/strangelove-ventures/poa` (any version) — shared root
+- Any downstream of either of the above (for example,
+  `github.com/liftedinit/manifest-ledger`, which consumes the
+  Strangelove module as a go.mod dependency)
 
 The extracted module preserves:
 
