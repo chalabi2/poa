@@ -9,7 +9,7 @@
 
 `poa` is a drop-in Cosmos SDK module that lets a single authority address (typically the gov module account) add and remove validators, while blocking any user-initiated staking traffic at the ante layer.
 
-This repository is a **direct fork of the x/poa module in [`xrplevm/node`](https://github.com/xrplevm/node)** — the fork that was audited by Informal Systems in February 2025. The XRPL EVM tree is itself a fork of the original [`strangelove-ventures/poa`](https://github.com/strangelove-ventures/poa) module; Strangelove now recommend downstream consumers pick up the XRPL EVM fork, which is what this repo republishes as a standalone Go module. See [`NOTICE`](./NOTICE) for the full attribution chain.
+This repository is a **direct fork of the `x/poa` module in [`xrplevm/node`](https://github.com/xrplevm/node)** — the canonical POA module in the Cosmos ecosystem today and the one audited by Informal Systems in February 2025. We take the XRPL EVM tree as-of its `release/v10` line and republish it as a standalone Go module at `github.com/chalabi2/poa`, preserving wire types and KV layout so xrplevm-derived chains can adopt it without a state migration. See [`NOTICE`](./NOTICE) for the full attribution.
 
 ## When to use this module
 
@@ -121,8 +121,6 @@ Report vulnerabilities privately to **chalabi@jchalabi.xyz**. See [`SECURITY.md`
 
 ## Credits
 
-- **Direct upstream** (this fork's source): [xrplevm/node](https://github.com/xrplevm/node) — audited by Informal Systems, Feb 2025.
-- **Original module**: [strangelove-ventures/poa](https://github.com/strangelove-ventures/poa) — proto package `strangelove.poa.v1`, KV layout, ante pattern.
-- **Sibling consumer** (not an ancestor of this fork): [liftedinit/manifest-ledger](https://github.com/liftedinit/manifest-ledger) imports the Strangelove module as a Go dependency.
+**Direct fork of [xrplevm/node's `x/poa`](https://github.com/xrplevm/node)** — the canonical, audited POA module (Informal Systems, Feb 2025). All of the design and most of the code originate there.
 
-See [`NOTICE`](./NOTICE) for the full attribution text.
+Historical attribution for inherited Apache-2.0 files: [strangelove-ventures/poa](https://github.com/strangelove-ventures/poa) (pre-audit original, proto package `strangelove.poa.v1`). See [`NOTICE`](./NOTICE) for the full text.

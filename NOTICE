@@ -1,39 +1,43 @@
 poa
 Copyright 2026 chalabi2 <chalabi@jchalabi.xyz>
 
-This product is a direct fork of the x/poa module shipped in
-github.com/xrplevm/node (Peersyst / XRPL EVM Labs). That module is itself a
-fork of the original Strangelove Ventures Proof-of-Authority module at
-github.com/strangelove-ventures/poa.
+This project is a direct fork of github.com/xrplevm/node's x/poa module
+(Peersyst / XRPL EVM Labs). The XRPL EVM fork is the version that
+underwent a security audit by Informal Systems in February 2025, and it
+is the canonical POA module for the Cosmos ecosystem today —
+Strangelove Ventures, who wrote the pre-audit original, explicitly
+recommend the XRPL EVM fork as the one consumers should pick up.
 
-Upstream attribution:
+Primary upstream:
 
-- Strangelove Ventures — original x/poa module at
-  github.com/strangelove-ventures/poa. Apache-2.0 licensed.
-  The proto package `strangelove.poa.v1`, the KV store key prefixes, the
-  module-account naming convention, and the ante-blocking pattern all
-  originate here. Strangelove now recommend consumers use the XRPL EVM
-  fork rather than their own tree.
+- Peersyst / XRPL EVM Labs — github.com/xrplevm/node/x/poa.
+  Apache-2.0 licensed. Audited by Informal Systems, Feb 2025. Our
+  extraction takes its codebase as-of the `release/v10` line and
+  republishes it as a standalone Go module at github.com/chalabi2/poa.
+  Wire types, KV store layout, module account name, ante behaviour,
+  error codespace, and amino type URLs are all preserved byte-for-byte
+  so xrplevm-derived chains can adopt this module without a state
+  migration.
 
-- Peersyst / XRPL EVM Labs — fork at github.com/xrplevm/node/x/poa.
-  Apache-2.0 licensed. This is the fork that received a security audit
-  by Informal Systems (February 2025) and is the direct upstream of this
-  repository. Our extraction takes its codebase as-of the `release/v10`
-  line and republishes it as a standalone Go module.
+Historical attribution (required by the Apache-2.0 notices that ship
+with inherited source files):
 
-- Liftedinit / Manifest Network — github.com/liftedinit/manifest-ledger.
-  Apache-2.0 licensed. Manifest consumes the Strangelove module as a
-  go.mod dependency rather than vendoring it; it is listed here as a
-  sibling consumer, not an upstream of this fork.
+- Strangelove Ventures — github.com/strangelove-ventures/poa. The
+  pre-audit original from which the XRPL EVM fork was derived. The
+  `strangelove.poa.v1` proto package name in our tree comes from here
+  and is preserved for wire compatibility with xrplevm.
+
+Unrelated projects that share the name but not the code:
+
+- Liftedinit / Manifest Network (github.com/liftedinit/manifest-ledger)
+  is a sibling consumer of the Strangelove module, not an upstream of
+  this fork.
+- Cosmos Labs' native `x/poa` in Cosmos SDK v0.54 is a clean-sheet
+  rewrite (single `MsgUpdateValidators` op, different store layout)
+  and shares no code with this fork.
 
 The extraction itself — repackaging as `github.com/chalabi2/poa`, the
 backwards-compatible proto registration, the Quint specification under
 `spec/`, the interchaintest suite, and the CI / release machinery — is
 the work of the chalabi2 maintainer and is released under the Apache
 License, Version 2.0.
-
-Unrelated projects that share the name but not the lineage:
-
-- Cosmos Labs' native `x/poa` module shipping in Cosmos SDK v0.54.
-  That module is a clean-sheet design (single `MsgUpdateValidators`
-  op, different store layout) and shares no code with this fork.

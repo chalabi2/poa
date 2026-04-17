@@ -64,22 +64,19 @@ valuable because:
 ## Code lineage
 
 This module is a **direct fork of [Peersyst / XRPL EVM's `x/poa`][xrplevm]** —
-the tree that was audited by Informal Systems in February 2025. The XRPL
-EVM fork is itself derived from the original
-[`strangelove-ventures/poa`][strangelove] module (note the `strangelove.poa.v1`
-proto package that still appears in this repo's `proto/` tree).
+the canonical POA module in the Cosmos ecosystem today and the tree
+audited by Informal Systems in February 2025. All of the design and
+most of the code originate there.
 
-Strangelove Ventures now recommend consumers pick up the XRPL EVM fork
-rather than Strangelove's own tree, and that is what this repo
-republishes as a standalone Go module.
+The `strangelove.poa.v1` proto package name that appears in our tree
+comes from [`strangelove-ventures/poa`][strangelove], the pre-audit
+original that XRPL EVM forked from. It is preserved so our wire format
+is byte-identical with xrplevm — renaming it would break chains trying
+to adopt this module as a drop-in replacement.
 
-[Liftedinit / Manifest Ledger][manifest] is a **sibling consumer**, not
-an ancestor of this fork: Manifest imports Strangelove's module as a
-Go dependency in its own `go.mod` rather than vendoring a divergent
-copy.
+See [NOTICE](../../NOTICE) for the full attribution text, including
+unrelated projects that share the POA name but not our code
+(Liftedinit/Manifest, Cosmos Labs' SDK v0.54 native module).
 
-See [NOTICE](../../NOTICE) for the full attribution text.
-
-[strangelove]: https://github.com/strangelove-ventures/poa
 [xrplevm]: https://github.com/xrplevm/node
-[manifest]: https://github.com/liftedinit/manifest-ledger
+[strangelove]: https://github.com/strangelove-ventures/poa
