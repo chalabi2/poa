@@ -9,10 +9,8 @@ set -eo pipefail
 
 echo "Generating gogo proto code"
 cd proto
-# On this branch (release/v0.53.x + main for now) we generate from proto/poa/
-# only. The proto/strangelove/poa/v1/ tree is reserved for the main/v0.54
-# line and the proto/legacy/ tree documents historical wire types; it is
-# not code-generated (types/legacy/*.pb.go is checked in verbatim).
+# We generate from proto/poa/ — the `package poa;` wire format inherited
+# from github.com/xrplevm/node/v10/x/poa.
 PROTO_ROOTS=("poa")
 for root in "${PROTO_ROOTS[@]}"; do
   for file in $(find "./$root" -name '*.proto'); do

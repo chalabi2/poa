@@ -91,9 +91,9 @@ The module preserves:
 - module account name `"poa"`
 - error codespace `"poa"`
 - Amino type URLs `poa/AddValidator`, `poa/RemoveValidator`
-- legacy proto type URLs `/poa.Msg/AddValidator`, `/poa.Msg/RemoveValidator` (accepted alongside the new `/strangelove.poa.v1.Msg/*` URLs)
+- proto type URLs `/poa.Msg/AddValidator`, `/poa.Msg/RemoveValidator`
 
-This means a chain can swap the in-tree module for `github.com/chalabi2/poa` without a state migration. New URLs are additive.
+This means a chain can swap the in-tree module for `github.com/chalabi2/poa` without a state migration.
 
 ## Spec
 
@@ -121,6 +121,4 @@ Report vulnerabilities privately to **chalabi@jchalabi.xyz**. See [`SECURITY.md`
 
 ## Credits
 
-**Direct fork of [xrplevm/node's `x/poa`](https://github.com/xrplevm/node)** — the canonical, audited POA module (Informal Systems, Feb 2025). All of the design and most of the code originate there.
-
-Historical attribution for inherited Apache-2.0 files: [strangelove-ventures/poa](https://github.com/strangelove-ventures/poa) (pre-audit original, proto package `strangelove.poa.v1`). See [`NOTICE`](./NOTICE) for the full text.
+**Direct fork of [xrplevm/node's `x/poa`](https://github.com/xrplevm/node)** — the canonical, audited POA module (Informal Systems, Feb 2025). All of the design and most of the code originate there. See [`NOTICE`](./NOTICE) for the full attribution.

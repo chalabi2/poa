@@ -1,11 +1,6 @@
-// This file preserves the original `package poa;` wire format used by
-// chains that imported github.com/xrplevm/node/v10/x/poa and
-// github.com/liftedinit/manifest-ledger/x/poa. A chain can swap the in-tree
+// This file preserves the `package poa;` wire format used by chains that
+// imported github.com/xrplevm/node/v10/x/poa. A chain can swap the in-tree
 // module for this one with no state migration.
-//
-// On the `main`/`release/v0.54.x` branch of this repository, additive
-// definitions under `strangelove.poa.v1` are accepted in parallel. See
-// docs/spec/07_migration.md.
 syntax = "proto3";
 package poa;
 

@@ -50,7 +50,7 @@ github.com/chalabi2/poa
 │   ├── buf.yaml
 │   ├── buf.gen.gogo.yaml
 │   ├── buf.lock
-│   └── strangelove/poa/v1/
+│   └── poa/
 │       ├── genesis.proto
 │       ├── params.proto
 │       ├── query.proto
@@ -72,13 +72,7 @@ github.com/chalabi2/poa
 │   ├── params.pb.go                # generated
 │   ├── query.pb.go                 # generated
 │   ├── query.pb.gw.go              # generated
-│   ├── tx.pb.go                    # generated
-│   └── legacy/                     # kept for wire-compat (see §5)
-│       ├── genesis.pb.go
-│       ├── params.pb.go
-│       ├── query.pb.go
-│       ├── query.pb.gw.go
-│       └── tx.pb.go
+│   └── tx.pb.go                    # generated
 ├── keeper/
 │   ├── keeper.go
 │   ├── genesis.go
@@ -130,7 +124,7 @@ github.com/chalabi2/poa
 
 Rationale:
 - `module/` as a subpackage avoids the `package poa` naming clash when consumers do `import "github.com/chalabi2/poa"` and also want `import poamodule "github.com/chalabi2/poa/module"`.
-- Proto package namespaced to `strangelove.poa.v1` (see §4). This is the only wire-breaking move and is controlled via a legacy descriptor set.
+- Proto package stays `poa` — matching xrplevm/node byte-for-byte so no wire-compat work is needed.
 - `interchaintest/` is a separate Go module — it pulls in a full SDK binary and shouldn't bloat consumers' dep graph.
 
 ## 3. File-by-file migration map
@@ -147,18 +141,13 @@ Rationale:
 | `x/poa/testutil/*_mock.go` (gomock-generated)            | `testutil/*_mock.go`                           | Regenerate via `scripts/mockgen.sh`                              |
 | `x/poa/types/*.go` (hand-written)                        | `types/*.go`                                   | Rewrite imports; add JSON tags if needed                         |
 | `x/poa/types/*.pb.go` (generated)                        | `types/*.pb.go`                                | Regenerate from new proto                                        |
-| `x/poa/types/legacy/*.pb.go`                             | `types/legacy/*.pb.go`                         | Copy as-is (immutable, used for decoding old state/txs)          |
-| `proto/poa/*.proto`                                      | `proto/strangelove/poa/v1/*.proto`             | Change `package poa;` → `package strangelove.poa.v1;`; change `go_package` to new path; keep field numbers and msg names byte-identical |
+| `proto/poa/*.proto`                                      | `proto/poa/*.proto`                            | Keep `package poa;` verbatim; change only `go_package` to `github.com/chalabi2/poa/types` |
 
 ## 4. Proto package strategy (backwards compatibility)
 
-This is the trickiest part. The existing module emits messages with proto package `poa` (not `poa.v1`) and `Msg`-service fully-qualified name `/poa.Msg/AddValidator`. Any chain that has already persisted these on-chain *must* keep the ability to decode them.
+The existing xrplevm/node module emits messages with proto package `poa` and `Msg`-service fully-qualified name `/poa.Msg/AddValidator`. Any chain that has already persisted these on-chain must keep the ability to decode them.
 
-Approach:
-- **Canonical proto (main branch)**: namespace as `strangelove.poa.v1` with `go_package = github.com/chalabi2/poa/types`. New chains adopt this.
-- **Legacy compatibility shim (`types/legacy/*.pb.go`)**: kept verbatim from xrplevm/node (proto package `poa`). Registered via `RegisterLegacyInterfaces(registry)` so that any historical tx bytes still deserialize. The legacy messages are *marked deprecated* and must not be produced by new signers.
-- **Release branches** (`release/v0.53.x`): keep the original `poa` proto namespace to remain drop-in compatible with `xrplevm/node` without touching state or ante rules. This is the branch chains like xrplevm would pin.
-- **Typed URLs emitted by new `v1.0`**: `/strangelove.poa.v1.MsgAddValidator`. Handlers register *both* typed URLs via `msgservice.RegisterMsgServiceDesc` on the interface registry so anyone using the older URL in a governance proposal is still accepted. (Implementation pattern: generate both descriptor sets, register both; route both through the same handler.)
+Approach: **preserve `package poa` verbatim.** We mirror xrplevm exactly — same package name, same message names, same field numbers, same typeURLs. Only `go_package` changes (to `github.com/chalabi2/poa/types`). This means zero wire-breaking changes: any chain upgrading from `github.com/xrplevm/node/v10/x/poa` to `github.com/chalabi2/poa` sees identical bytes on the wire and in state.
 
 Backwards-compat summary:
 
@@ -168,9 +157,8 @@ Backwards-compat summary:
 | Module account name                  | `"poa"` (unchanged)                                  |
 | Error codespace                      | `"poa"` (unchanged)                                  |
 | Params schema                        | unchanged (`Params{}`)                                |
-| Old `/poa.Msg/*` URLs                | still accepted (legacy codec registered)              |
-| New `/strangelove.poa.v1.Msg/*` URLs | accepted, emitted by CLI                              |
-| Genesis JSON                         | same shape; new field `module.v1` sentinel allowed    |
+| `/poa.Msg/*` proto URLs              | unchanged                                             |
+| Genesis JSON                         | unchanged                                             |
 | Amino type URLs                      | `poa/AddValidator`, `poa/RemoveValidator` unchanged   |
 
 ## 5. Go import rewrite map

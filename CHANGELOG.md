@@ -6,9 +6,8 @@ All notable changes to this project are documented here. This project adheres to
 
 ### Added
 
-- Initial extraction of the Proof-of-Authority module from `github.com/xrplevm/node/x/poa` (which in turn forked from `github.com/liftedinit/manifest-ledger`).
+- Initial extraction of the Proof-of-Authority module as a direct fork of `github.com/xrplevm/node/x/poa` (`release/v10` line).
 - Dual SDK support: `release/v0.53.x` branch for Cosmos SDK v0.53.x; `main` branch tracking Cosmos SDK v0.54.x.
-- New proto namespace `strangelove.poa.v1` alongside legacy `poa` namespace for backwards compatibility.
 - Quint specification under `spec/` capturing the module state machine and safety invariants.
 - Interchaintest E2E suite under `interchaintest/` driving a minimal `simd` through gov-gated validator add/remove flows.
 - Unit test additions targeting >85% line coverage on `keeper/` and `ante/`.
@@ -20,7 +19,7 @@ All notable changes to this project are documented here. This project adheres to
 
 ### Backwards compatibility
 
-- KV store key prefix (`"poa"`), module account name, error codespace, Amino type URLs, and legacy `/poa.Msg/*` proto URLs are preserved.
+- KV store key prefix (`"poa"`), module account name, error codespace, Amino type URLs (`poa/AddValidator`, `poa/RemoveValidator`), and `/poa.Msg/*` proto URLs are preserved byte-identical to the xrplevm/node in-tree module.
 
 ## [0.1.0-rc.1] — TBD
 

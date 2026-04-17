@@ -31,7 +31,6 @@ coverage:
 ignore:
   - "**/*.pb.go"
   - "**/*.pb.gw.go"
-  - "types/legacy/**"
   - "proto/**"
   - "interchaintest/testsim/**"
   - "testutil/**_mock.go"

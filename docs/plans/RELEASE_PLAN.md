@@ -60,7 +60,7 @@ Automated release notes use `git-chglog` + `gh release create --generate-notes` 
 Cosmos SDK v0.54 ships a native `x/poa`-style mechanism. This project continues to matter because:
 
 1. **v0.53 line has no native PoA**, and several live chains are on v0.53. Those chains need an external module — this one.
-2. **Different opinionated surface.** The SDK's native PoA is designed for the SDK's reference staking keeper; this module is positioned as a drop-in for the existing `xrplevm/node` + `manifest-ledger` heritage, with matching on-chain proto/event schema.
+2. **Different opinionated surface.** The SDK's native PoA is designed for the SDK's reference staking keeper; this module is positioned as a drop-in for the existing `xrplevm/node` x/poa heritage, with matching on-chain proto/event schema.
 3. **Custom ante policy.** This module ships a restrictive `PoaDecorator` that blocks user-initiated delegation flows outright. The native SDK PoA uses a different approach. Chains that want the hard-block semantics will keep preferring this module.
 
 The README will state this plainly in a "When to use this vs SDK v0.54 native PoA" section so consumers self-select correctly.
@@ -68,7 +68,7 @@ The README will state this plainly in a "When to use this vs SDK v0.54 native Po
 ## 6. Deprecation policy
 
 - Any breaking Go API change: minimum one minor-release window with a `Deprecated: ...` godoc notice before removal.
-- Proto: additive-only on any given major. Field renames go through `reserved`. Removing a field requires a new proto major version (`strangelove.poa.v2`).
+- Proto: additive-only on any given major. Field renames go through `reserved`. Removing a field requires a new proto major version (`poa.v2`).
 - Storage keys: immutable within a major. Any key change requires a migration in `keeper/migrations/`.
 
 ## 7. Security
@@ -84,8 +84,7 @@ The README will state this plainly in a "When to use this vs SDK v0.54 native Po
 - License: **Apache-2.0** (permissive, patent grant, compatible with Cosmos ecosystem).
 - `LICENSE` at repo root.
 - `NOTICE` attributes original work:
-  - `Copyright (c) 2023 Liftedinit / Strangelove Ventures — Manifest Ledger POA module`
-  - `Copyright (c) 2024 Peersyst / XRPL EVM — xrplevm/node fork`
+  - `Copyright (c) 2024 Peersyst / XRPL EVM — xrplevm/node x/poa (direct upstream, audited by Informal Systems Feb 2025)`
   - `Copyright (c) 2026 chalabi2 — extraction, modernization, and standalone packaging`
 - All new files carry SPDX header: `// SPDX-License-Identifier: Apache-2.0`.
 

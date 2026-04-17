@@ -56,10 +56,9 @@ valuable because:
    vote-weight contribution. For strict appchains the ante-blocked
    behaviour is often preferred.
 3. **Drop-in migration.** Chains that already run
-   `github.com/xrplevm/node/v10/x/poa` (or any downstream of the
-   Strangelove / XRPL EVM line) can adopt this module without a state
-   migration: the KV prefix, module account name, proto package, and
-   amino names all match.
+   `github.com/xrplevm/node/v10/x/poa` can adopt this module without a
+   state migration: the KV prefix, module account name, proto package,
+   and amino names all match.
 
 ## Code lineage
 
@@ -68,15 +67,8 @@ the canonical POA module in the Cosmos ecosystem today and the tree
 audited by Informal Systems in February 2025. All of the design and
 most of the code originate there.
 
-The `strangelove.poa.v1` proto package name that appears in our tree
-comes from [`strangelove-ventures/poa`][strangelove], the pre-audit
-original that XRPL EVM forked from. It is preserved so our wire format
-is byte-identical with xrplevm — renaming it would break chains trying
-to adopt this module as a drop-in replacement.
-
 See [NOTICE](../../NOTICE) for the full attribution text, including
 unrelated projects that share the POA name but not our code
 (Liftedinit/Manifest, Cosmos Labs' SDK v0.54 native module).
 
 [xrplevm]: https://github.com/xrplevm/node
-[strangelove]: https://github.com/strangelove-ventures/poa

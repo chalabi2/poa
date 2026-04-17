@@ -6,9 +6,7 @@ This document covers two cases:
    one.
 2. **Existing chain.** You are already running
    `github.com/xrplevm/node/v10/x/poa` (the direct upstream of this
-   fork), `github.com/strangelove-ventures/poa` (the shared root), or
-   a consumer thereof such as `github.com/liftedinit/manifest-ledger`,
-   and want to swap the import path for this extracted module.
+   fork) and want to swap the import path for this extracted module.
 
 ## Picking a release
 
@@ -74,17 +72,11 @@ app.ModuleManager = module.NewManager(
 // reference testsim binary for the canonical chain.
 ```
 
-## Existing chain — migrating from an in-tree module
+## Existing chain — migrating from the in-tree module
 
-No state migration is required as long as the chain you're migrating
-from is one of:
-
-- `github.com/xrplevm/node/v10/x/poa` (any version) — direct upstream,
-  byte-identical on-chain state
-- `github.com/strangelove-ventures/poa` (any version) — shared root
-- Any downstream of either of the above (for example,
-  `github.com/liftedinit/manifest-ledger`, which consumes the
-  Strangelove module as a go.mod dependency)
+No state migration is required when migrating from
+`github.com/xrplevm/node/v10/x/poa` (any version) — this fork preserves
+byte-identical on-chain state.
 
 The extracted module preserves:
 
@@ -92,7 +84,7 @@ The extracted module preserves:
 - **Module account name** `"poa"` with `{Minter, Burner}` permissions
 - **Codespace** `"poa"` (error codes match)
 - **Amino concrete names** `poa/AddValidator`, `poa/RemoveValidator`
-- **Legacy proto typeURLs** registered side-by-side with the current ones
+- **Proto typeURLs** `/poa.MsgAddValidator`, `/poa.MsgRemoveValidator`
 
 Migration procedure on a running chain:
 
@@ -103,10 +95,9 @@ Migration procedure on a running chain:
 5. Run the chain with `--halt-height <upgrade-height>` once; after
    halt, run the new binary. No state migration hook is required.
 
-Because the import paths for the **types package** also change, any
-external indexer/IBC logic that unmarshals `poa.MsgAddValidator` via
-the old typeURL continues to work: the new module registers both
-typeURLs on the interface registry.
+Because the proto package (`poa`) and typeURLs (`/poa.Msg*`) are
+preserved, external indexer/IBC logic that unmarshals
+`poa.MsgAddValidator` continues to work unchanged.
 
 ## Verifying a migration
 

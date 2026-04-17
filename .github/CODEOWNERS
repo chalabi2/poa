@@ -13,7 +13,6 @@
 # Proto and wire surface: any change here affects external integrators.
 /proto/                        @chalabi2
 /types/*.pb.go                 @chalabi2
-/types/legacy/                 @chalabi2
 
 # Spec and tests: changes usually go together with the code change.
 /spec/                         @chalabi2
